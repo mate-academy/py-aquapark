@@ -12,9 +12,11 @@ class IntegerRange:
         self.private_name = "_" + name
 
     def __get__(self,
-                obj: SlideLimitationValidator,
+                obj: SlideLimitationValidator | None = None,
                 obj_type: type | None = None
                 ) -> SlideLimitationValidator:
+        if obj is None:
+            return self
         return getattr(obj, self.private_name)
 
     def __set__(self, obj: SlideLimitationValidator, value: int) -> None:
