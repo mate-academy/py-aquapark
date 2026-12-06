@@ -25,8 +25,8 @@ class Visitor:
     def __init__(self,
                  name: str,
                  age: int,
-                 height: int,
-                 weight: int
+                 weight: int,
+                 height: int
                  ) -> None:
         self.name = name
         self.age = age
@@ -55,7 +55,7 @@ class AdultSlideLimitationValidator(SlideLimitationValidator):
 
 class Slide:
     def __init__(self, name: str,
-                 limitation_class: SlideLimitationValidator) -> None:
+                 limitation_class: type[SlideLimitationValidator]) -> None:
         self.name = name
         self.limitation_class = limitation_class
 
