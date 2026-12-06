@@ -35,7 +35,10 @@ class Visitor:
 
 
 class SlideLimitationValidator(ABC):
-    pass
+    def __init__(self, age: int, weight: int, height: int) -> None:
+        self.age = age
+        self.weight = weight
+        self.height = height
 
 
 class ChildrenSlideLimitationValidator(SlideLimitationValidator):
@@ -43,21 +46,11 @@ class ChildrenSlideLimitationValidator(SlideLimitationValidator):
     height: IntegerRange = IntegerRange(min_amount=80, max_amount=120)
     weight: IntegerRange = IntegerRange(min_amount=20, max_amount=50)
 
-    def __init__(self, age: int, weight: int, height: int) -> None:
-        self.age = age
-        self.weight = weight
-        self.height = height
-
 
 class AdultSlideLimitationValidator(SlideLimitationValidator):
     age: IntegerRange = IntegerRange(min_amount=14, max_amount=60)
     height: IntegerRange = IntegerRange(min_amount=120, max_amount=220)
     weight: IntegerRange = IntegerRange(min_amount=50, max_amount=120)
-
-    def __init__(self, age: int, weight: int, height: int) -> None:
-        self.age = age
-        self.weight = weight
-        self.height = height
 
 
 class Slide:
