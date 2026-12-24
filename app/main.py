@@ -14,7 +14,7 @@ class IntegerRange:
     def __get__(self, instance, owner) -> int | float:
         if instance is None:
             return self
-        getattr(instance, self.protected_name)
+        return getattr(instance, self.protected_name)
 
     def __set__(self, instance, value: int | float) -> None:
         if not isinstance(value, (int, float)):
@@ -39,11 +39,27 @@ class SlideLimitationValidator(ABC):
         self.height = height
 
 class ChildrenSlideLimitationValidator(SlideLimitationValidator):
-    pass
+    age = IntegerRange(4, 14)
+    height = IntegerRange(80, 120)
+    weight = IntegerRange(20, 50)
 
 class AdultSlideLimitationValidator(SlideLimitationValidator):
-    pass
+    age = IntegerRange(14, 60)
+    height = IntegerRange(120, 220)
+    weight = IntegerRange(50, 120)
 
 class Slide():
-    def __init__(self, name: str, limitation_class: ChildrenSlideLimitationValidator | AdultSlideLimitationValidator):
+    def __init__(self, name: str, limitation_class: type[ChildrenSlideLimitationValidator | AdultSlideLimitationValidator]):
+        self.name = name
+        self.limitation_class = limitation_class
 
+    def can_access(self, visitor: Visitor) -> bool:
+        try:
+            self.limitation_class(
+                age=visitor.age,
+                weight=visitor.weight,
+                height=visitor.height,
+            )
+            return True
+        except (ValueError, TypeError):
+            return False
