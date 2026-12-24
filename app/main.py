@@ -14,12 +14,16 @@ class IntegerRange:
         self.public_name = name
         self.protected_name = "_" + name
 
-    def __get__(self, instance: SlideLimitationValidator, owner: type) -> int | float:
+    def __get__(self,
+                instance: SlideLimitationValidator,
+                owner: type) -> int | float:
         if instance is None:
             return self
         return getattr(instance, self.protected_name)
 
-    def __set__(self, instance: SlideLimitationValidator, value: int | float) -> None:
+    def __set__(self,
+                instance: SlideLimitationValidator,
+                value: int | float) -> None:
         if not isinstance(value, (int, float)):
             raise TypeError
         if value < self.min_amount or value > self.max_amount:
@@ -61,7 +65,10 @@ class AdultSlideLimitationValidator(SlideLimitationValidator):
 
 class Slide():
 
-    def __init__(self, name: str, limitation_class: type[ChildrenSlideLimitationValidator | AdultSlideLimitationValidator]):
+    def __init__(self, name: str,
+                 limitation_class:
+                 type[ChildrenSlideLimitationValidator
+                      | AdultSlideLimitationValidator]) -> None:
         self.name = name
         self.limitation_class = limitation_class
 
