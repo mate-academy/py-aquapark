@@ -9,12 +9,12 @@ class IntegerRange:
         self.max_amount = max_amount
 
     def __set_name__(self, owner: type, name: str) -> None:
-        self.private_name = "_" + name
+        self.protected_name = "_" + name
 
     def __get__(self, obj: Any, objtype: type = None) -> Any:
         if obj is None:
             return self
-        return getattr(obj, self.private_name)
+        return getattr(obj, self.protected_name)
 
     def __set__(self, obj: Any, value: Any) -> None:
         if type(value) is not int:
@@ -27,7 +27,7 @@ class IntegerRange:
             raise ValueError(
                 f"Value should not be greater than {self.max_amount}"
             )
-        setattr(obj, self.private_name, value)
+        setattr(obj, self.protected_name, value)
 
 
 class Visitor:
@@ -54,7 +54,7 @@ class SlideLimitationValidator:
 class ChildrenSlideLimitationValidator(SlideLimitationValidator):
     age = IntegerRange(min_amount=4, max_amount=14)
     weight = IntegerRange(min_amount=20, max_amount=50)
-    height = IntegerRange(min_amount=80, max_amount=150)
+    height = IntegerRange(min_amount=80, max_amount=120)
 
 
 class AdultSlideLimitationValidator(SlideLimitationValidator):
